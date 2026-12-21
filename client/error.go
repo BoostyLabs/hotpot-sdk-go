@@ -61,4 +61,6 @@ const (
 	HtlcEntityKind EntityKind = "Htlc"
 	// ResolverApiClientEntityKind defines 'ResolverApiClient' entity kind.
 	ResolverApiClientEntityKind EntityKind = "ResolverApiClient"
+	// PartnerEntityKind defines 'Partner' entity kind.
+	PartnerEntityKind EntityKind = "Partner"
 )

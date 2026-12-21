@@ -9,23 +9,21 @@ import (
 
 // GetTheBestQuoteRequest represents parameters to receive the best quote.
 type GetTheBestQuoteRequest struct {
-	SourceChain   uint64                  `json:"source_chain"`
-	SourceToken   string                  `json:"source_token"`
-	DestChain     uint64                  `json:"dest_chain"`
-	DestToken     string                  `json:"dest_token"`
-	Amount        float64                 `json:"amount"`
-	Slippage      *types.Int              `json:"slippage_bps"`
-	SwapType      types.SwapType          `json:"swap_type,omitempty"`
-	RetailUserID  string                  `json:"retail_user_id,omitempty"`
-	DepositType   types.DepositType       `json:"deposit_type,omitempty"`
-	AffiliateFees map[string]RequestedFee `json:"affiliate_fees"`
+	SourceChain   uint64                 `json:"source_chain"`
+	SourceToken   string                 `json:"source_token"`
+	DestChain     uint64                 `json:"dest_chain"`
+	DestToken     string                 `json:"dest_token"`
+	Amount        float64                `json:"amount"`
+	Slippage      *types.Int             `json:"slippage_bps"`
+	SwapType      types.SwapType         `json:"swap_type,omitempty"`
+	RetailUserID  string                 `json:"retail_user_id,omitempty"`
+	AffiliateFees []AffiliateFeeOverride `json:"affiliate_fees,omitempty"`
 }
 
-// RequestedFee represents the fee requested for the swap.
-type RequestedFee struct {
-	FeeBps    *types.Int `json:"fee_bps"`
-	NetworkID uint64     `json:"network_id"`
-	Token     string     `json:"token"`
+// AffiliateFeeOverride represents the fee for the affiliate itself (by its name) or one of its clients.
+type AffiliateFeeOverride struct {
+	Name   string     `json:"name"`
+	FeeBps *types.Int `json:"fee_bps"`
 }
 
 // GetTheBestQuoteResponse represents the response api type for the quote request.

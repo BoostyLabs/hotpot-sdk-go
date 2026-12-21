@@ -28,7 +28,7 @@ type CreateIntentRequest struct {
 type CreateIntentResponse struct {
 	ID              uuid.UUID
 	Deadline        int64 // In seconds.
-	DepositDeadline int64 // In seconds, the user's deposit must be mined and submitted by.
+	DepositDeadline int64 // In seconds, the user's deposit must be mined and submitted by. 0 = not applicable.
 	SecretHash      string
 
 	types.ApprovalToSign

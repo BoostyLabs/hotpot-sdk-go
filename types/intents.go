@@ -24,6 +24,9 @@ const (
 	CombinedStatusExpired CombinedStatus = "Expired"
 	// CombinedStatusRefundRequested defines the `RefundRequested` status.
 	CombinedStatusRefundRequested CombinedStatus = "RefundRequested"
+	// CombinedStatusManualRefundRequired defines the `ManualRefundRequired` status: the user's deposit was not
+	// credited (e.g. it missed the deposit deadline or had the wrong amount) and must be refunded manually.
+	CombinedStatusManualRefundRequired CombinedStatus = "ManualRefundRequired"
 	// CombinedStatusRefunded defines the `Refunded` status.
 	CombinedStatusRefunded CombinedStatus = "Refunded"
 	// CombinedStatusAwaitingBroadcast defines the `AwaitingBroadcast` status.
