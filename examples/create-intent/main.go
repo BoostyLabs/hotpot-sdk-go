@@ -33,14 +33,9 @@ func main() {
 		Amount:      2.,
 		Slippage:    slippageBps,
 		// SwapType:    types.SwapTypeStandard, // uncomment to override suggested swap type
-		// DepositType: types.DepositTypeEscrowed, // uncomment to override suggested deposit type
 		// RetailUserID: "optional retail user id, now not set",
-		// AffiliateFees: map[string]client.RequestedFee{
-		//	 "affiliate_1": {
-		//		 FeeBps:    feeBps,
-		//		 NetworkID: 1,
-		//		 Token:     "0xdac17f958d2ee523a2206206994597c13d831ec7", // usdt.
-		//	 },
+		// AffiliateFees: []client.AffiliateFeeOverride{ // requires fee overrides to be enabled for the affiliate
+		//	 {Name: "client_1", FeeBps: feeBps},
 		// },
 	})
 	if err != nil {
